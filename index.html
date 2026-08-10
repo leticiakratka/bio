@@ -128,6 +128,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .social a:hover{background:rgba(var(--lime-glow),.16);}
   .social svg{width:21px;height:21px;fill:var(--cream);}
   .foot{margin-top:26px;font-size:11.5px;color:var(--text-muted);opacity:.7;text-align:center;}
+
+  .live-dot{
+    display:none;
+    width:9px;height:9px;border-radius:50%;
+    background:#3ddc72;margin-left:8px;
+    vertical-align:middle;
+    animation:live-blink 1.4s ease-in-out infinite;
+  }
+  @keyframes live-blink{
+    0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(61,220,114,.55);}
+    50%{opacity:.35;box-shadow:0 0 0 6px rgba(61,220,114,0);}
+  }
+
+  .btn-promo{
+    animation:btn-promo-blink 1.4s ease-in-out infinite;
+  }
+  @keyframes btn-promo-blink{
+    0%,100%{background:rgba(245,240,235,.06);box-shadow:0 0 0 0 rgba(61,220,114,0);}
+    50%{background:rgba(61,220,114,.2);box-shadow:0 0 24px 4px rgba(61,220,114,.4);}
+  }
 </style>
 </head>
 <body>
@@ -156,6 +176,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="divider">ou comece sozinho, no seu ritmo</div>
 
     <!-- ESCADA: entrada → profundo -->
+    <a class="btn btn-soft" id="travessia-btn" href="https://travessia26.leticiakratka.com.br/?utm_source=bio&utm_content=travessia" target="_blank" rel="noopener" data-bio="Travessia">
+      <div class="title" id="travessia-title">Travessia<span class="live-dot" id="travessia-dot" aria-hidden="true"></span></div>
+      <div class="sub">O método completo pra transformar sua renda em patrimônio, no seu ritmo</div>
+    </a>
+
     <a class="btn btn-soft" href="https://cxlvoomp.leticiakratka.com.br/?utm_source=bio&utm_content=caixa_livre" target="_blank" rel="noopener" data-bio="Caixa Livre">
       <div class="title">Caixa Livre</div>
       <div class="sub">Planilha Financeira pra organizar seu dinheiro</div>
@@ -164,11 +189,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="btn btn-soft" href="https://jantarfinanceiro.leticiakratka.com.br/?utm_source=bio&utm_content=jantar_financeiro" target="_blank" rel="noopener" data-bio="Casais (Jantar Financeiro)">
       <div class="title">Casais que Decidiram Ficar Ricos</div>
       <div class="sub">O passo a passo pra fazer o Jantar Financeiro na sua casa</div>
-    </a>
-
-    <a class="btn btn-soft" href="https://travessia.leticiakratka.com.br/?utm_source=bio&utm_content=travessia" target="_blank" rel="noopener" data-bio="Travessia">
-      <div class="title">Travessia</div>
-      <div class="sub">O método completo pra transformar sua renda em patrimônio, no seu ritmo</div>
     </a>
 
     <a class="btn btn-soft" href="https://chat.whatsapp.com/GiXnrzAWZAn0YgfvDXWz1q?utm_source=bio&utm_content=grupo_vip" target="_blank" rel="noopener" data-bio="Grupo VIP WhatsApp">
@@ -208,6 +228,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     });
   });
+</script>
+
+<!-- Condição especial Travessia: 10/08/26 22h - 17/08/26 20h (horário de Brasília) -->
+<script>
+(function(){
+  var start = new Date('2026-08-10T22:00:00-03:00');
+  var end = new Date('2026-08-17T20:00:00-03:00');
+  var now = new Date();
+  if (now >= start && now < end) {
+    var btn = document.getElementById('travessia-btn');
+    var title = document.getElementById('travessia-title');
+    var dot = document.getElementById('travessia-dot');
+    if (title && title.firstChild) title.firstChild.nodeValue = 'Travessia: condição especial agora';
+    if (dot) dot.style.display = 'inline-block';
+    if (btn) btn.classList.add('btn-promo');
+  }
+})();
 </script>
 
 </body>
